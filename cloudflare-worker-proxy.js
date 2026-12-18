@@ -21,6 +21,9 @@ export default {
     if (!appId && !searchQuery)
       return jsonResponse({ error: "Missing appId or search parameter" }, 400)
 
+    if (!appId && searchQuery.trim().length < 5)
+      return jsonResponse({ error: "Search query must be at least 5 characters" }, 400)
+
     if (appId && !/^\d+$/.test(appId))
       return jsonResponse({ error: "Invalid appId" }, 400)
 

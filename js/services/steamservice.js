@@ -15,7 +15,8 @@ export class SteamService {
   }
 
   async searchGameByName(title) {
-    if (!title)
+    const MIN_SEARCH_LENGTH = 5
+    if (!title || title.trim().length < MIN_SEARCH_LENGTH)
       return null
 
     try {
